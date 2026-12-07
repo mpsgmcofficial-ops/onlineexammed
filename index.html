@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Department of General Medicine MCQ Exam MPSGMC Jamnagar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 15px;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    /* પ્રિન્ટ કે PDF સેવ બ્લોક */
+    @media print {
+      html, body {
+        display: none !important;
+        visibility: hidden !important;
+      }
+    }
+
+    /* ડાયનેમિક વોટરમાર્ક લેયર (સ્ક્રીનશોટ/ફોટો લેનારની ઓળખ માટે) */
+    #watermark-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9000;
+      overflow: hidden;
+      display: none;
+    }
+    .watermark-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      width: 140vw;
+      height: 140vh;
+      margin-left: -20vw;
+      margin-top: -20vh;
+      transform: rotate(-28deg);
+      align-content: space-around;
+      justify-items: center;
+    }
+    .watermark-item {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: rgba(15, 23, 42, 0.08);
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 1;
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      background: white;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding: 10px 0 15px 0;
+      margin-bottom: 20px;
+    }
+    .timer {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #dc2626;
+      background: #fee2e2;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    .progress-pill {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .question-card {
+      margin-bottom: 25px;
+      padding: 18px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .question-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    /* પ્રશ્ન સાથેની ઈમેજ માટે સ્ટાઇલ */
+    .question-image-wrap {
+      margin: 12px 0 16px 0;
+      text-align: center;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .question-image {
+      max-width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 6px;
+      cursor: zoom-in;
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+    .img-hint {
+      display: block;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    /* ઈમેજ ઝૂમ મોડલ */
+    #image-zoom-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.92);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9500;
+      padding: 20px;
+      flex-direction: column;
+    }
+    #image-zoom-modal img {
+      max-width: 95vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 8px;
+      -webkit-user-drag: none;
+    }
+
+    .options label {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+      padding: 12px;
+      background: #f8fafc;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid #e2e8f0;
+    }
+    .options label:hover { background: #e2e8f0; }
+    .options input[type="radio"] { margin-right: 12px; transform: scale(1.2); }
+    .btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: 600;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      text-align: center;
+      padding: 25px;
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;">
+
+  <!-- ડાયનેમિક વોટરમાર્ક -->
+  <div id="watermark-layer">
+    <div class="watermark-grid" id="watermark-grid"></div>
+  </div>
+
+  <!-- ઈમેજ ઝૂમ મોડલ -->
+  <div id="image-zoom-modal" onclick="closeImageZoom()">
+    <img id="zoomed-img" src="" alt="Zoomed Question Image" oncontextmenu="return false;">
+    <button type="button" class="btn" style="max-width: 180px; margin-top: 15px; background: #ef4444;" onclick="closeImageZoom()">બંધ કરો (Close)</button>
+  </div>
+
+  <!-- ૧. QR કોડ વેરિફિકેશન અને વિગતો ભરવાનું મોડલ -->
+  <div id="start-overlay" class="overlay">
+    <div id="auth-box" style="max-width: 380px; width: 100%;">
+      <h2 id="status-title" style="color: #38bdf8; margin-bottom: 5px;">DEPARTMENT OF GENERAL MEDICINE — 25 MARKS EXAM (30 MIN)</h2>
+      <p id="status-msg" style="color: #94a3b8; margin-bottom: 20px;">Please fill your details</p>
+
+      <div class="form-group" style="text-align: left;">
+        <label>Full name:</label>
+        <input type="text" id="stud-name" placeholder="Krutarth M Vatsaraj" required>
+      </div>
+      <div class="form-group" style="text-align: left;">
+        <label>Roll number:</label>
+        <input type="text" id="stud-roll" placeholder="દા.ત. 101" required>
+      </div>
+      <button class="btn" onclick="startExam()">પરીક્ષા શરૂ કરો (Full Screen)</button>
+      <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 12px;">
+        નોંધ: સ્ક્રીનશોટ, સ્ક્રીન મિરરિંગ કે અન્ય એપ ખોલવાથી પેપર ઓટોમેટિક લૉક થઈ જશે.
+      </p>
+    </div>
+
+    <!-- જો QR સ્કેન વગર ડાયરેક્ટ ખોલે તો આ એરર બોક્સ દેખાશે -->
+    <div id="error-box" style="display: none; max-width: 400px;">
+      <h2 style="color: #ef4444; font-size: 1.8rem;">🚫 પ્રવેશ પ્રતિબંધિત!</h2>
+      <p style="font-size: 1.1rem; line-height: 1.6;">તમે માન્ય QR કોડ સ્કેન કર્યો નથી અથવા સીધી લિંક ખોલી છે.</p>
+      <p style="color: #fca5a5;">કૃપા કરીને પરીક્ષા હોલના બોર્ડ પર લગાવેલો QR કોડ સ્કેન કરો.</p>
+    </div>
+  </div>
+
+  <!-- ૨. સુપરવાઇઝર અનલોક મોડલ -->
+  <div id="lockout-modal" class="overlay" style="display: none; background: rgba(15, 23, 42, 0.98);">
+    <h2 style="color: #ef4444; font-size: 1.8rem; margin-bottom: 10px;">⚠️ પેપર લૉક કરવામાં આવ્યું છે (Paper locked)</h2>
+    <p id="lockout-reason" style="font-size: 1.1rem; color: #fca5a5;"></p>
+    <p>સુપરવાઇઝરને બોલાવો અને તેમનો પિન દાખલ કરાવો.</p>
+    <div style="max-width: 280px; width: 100%; margin-top: 20px;">
+      <input type="password" id="supervisor-pin" placeholder="સુપરવાઇઝર PIN" style="width: 100%; padding: 12px; font-size: 1.2rem; border-radius: 6px; border: none; text-align: center; margin-bottom: 12px; user-select: text; -webkit-user-select: text;">
+      <button class="btn" onclick="unlockExam()" style="background: #16a34a;">અનલોક કરો</button>
+    </div>
+  </div>
+
+  <!-- ૩. મુખ્ય પ્રશ્નપત્ર સેક્શન -->
+  <div class="container" id="exam-box" style="display: none;">
+    <div class="header">
+      <div>
+        <h3 id="display-student" style="margin: 0; color: #0f172a;"></h3>
+        <small style="color: #64748b;">પરીક્ષા દરમિયાન સ્ક્રીન છોડવી નહીં</small>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <div class="progress-pill" id="answered-count">0 / 25</div>
+        <div class="timer" id="timer-display">સમય: 30:00</div>
+      </div>
+    </div>
+
+    <form id="quiz-form">
+      <div id="questions-container"></div>
+      <button type="button" class="btn" style="margin-top: 20px;" onclick="confirmManualSubmit()">પેપર સબમિટ કરો</button>
+    </form>
+  </div>
+
+  <script>
+    // ==========================================
+    // ૧. સેટિંગ્સ
+    // ==========================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx99mAPf6b026aaEv3pp-goIUSAUrt5e7na9zYxOyFWJfTEqwhRDUdtOBxQTSG4Gxvc/exec";
+    const SECRET_QR_TOKEN = "EXAM_MEDICINE_25"; // આ ટોકન QR Code ની લિંકમાં હોવો જરૂરી છે
+    const EXAM_MINUTES = 30;
+    const SUPERVISOR_PIN = "1995";
+    const MAX_VIOLATIONS = 3;
+
+    // પ્રશ્નોમાં ઈમેજ ઉમેરવા માટે ફક્ત `image: "images/q1.jpg"` અથવા પૂરી URL ઉમેરો:
+    // દા.ત.: { id: "q1", image: "https://example.com/xray.jpg", text: "...", options: { ... } }
+    const rawQuestions = [
+  {
+    "id": "q1",
+    "text": "A 42-year-old man presents with epigastric burning pain worse 2 to 3 hours after meals and relieved by food or antacids. Which organism is most strongly associated with this condition?",
+    "options": {
+      "A": "Campylobacter jejuni",
+      "B": "Helicobacter pylori",
+      "C": "Clostridioides difficile",
+      "D": "Salmonella enterica"
+    }
+  },
+  {
+    "id": "q2",
+    "text": "Which clinical feature classically helps distinguish irritable bowel syndrome (IBS) from inflammatory bowel disease (IBD)?",
+    "options": {
+      "A": "Nocturnal bloody diarrhea",
+      "B": "Pain relieved by defecation",
+      "C": "Elevated fecal calprotectin",
+      "D": "Unintentional weight loss"
+    }
+  },
+  {
+    "id": "q3",
+    "text": "A patient with chronic gastroesophageal reflux disease (GERD) undergoes endoscopy showing columnar metaplasia of the lower esophageal squamous mucosa. What is this condition called?",
+    "options": {
+      "A": "Achalasia",
+      "B": "Barrett esophagus",
+      "C": "Mallory-Weiss tear",
+      "D": "Zenker diverticulum"
+    }
+  },
+  {
+    "id": "q4",
+    "text": "In a patient with chronic liver disease and ascites, a serum-ascites albumin gradient (SAAG) of 1.5 g/dL or higher most strongly indicates what underlying mechanism?",
+    "options": {
+      "A": "Peritoneal carcinomatosis",
+      "B": "Tuberculous peritonitis",
+      "C": "Portal hypertension",
+      "D": "Pancreatic duct leak"
+    }
+  },
+  {
+    "id": "q5",
+    "text": "Which serologic marker indicates prior exposure or recovery from hepatitis B virus infection rather than active viral replication or vaccine response alone?",
+    "options": {
+      "A": "HBsAg positive",
+      "B": "HBeAg positive",
+      "C": "Total anti-HBc positive",
+      "D": "Anti-HBs positive alone"
+    }
+  },
+  {
+    "id": "q6",
+    "text": "A 48-year-old woman presents with pruritus, fatigue, and cholestatic liver enzymes with positive antimitochondrial antibodies (AMA). Which diagnosis is most likely?",
+    "options": {
+      "A": "Primary sclerosing cholangitis",
+      "B": "Primary biliary cholangitis",
+      "C": "Autoimmune hepatitis",
+      "D": "Wilson disease"
+    }
+  },
+  {
+    "id": "q7",
+    "text": "Which peripheral blood smear finding is most characteristic of megaloblastic anemia due to vitamin B12 or folate deficiency?",
+    "options": {
+      "A": "Spherocytes",
+      "B": "Hypersegmented neutrophils",
+      "C": "Schistocytes",
+      "D": "Auer rods"
+    }
+  },
+  {
+    "id": "q8",
+    "text": "A patient taking unfractionated heparin develops a 60% drop in platelet count on day 7 along with new deep vein thrombosis. What is the most appropriate immediate management?",
+    "options": {
+      "A": "Switch to low-molecular-weight heparin",
+      "B": "Transfuse platelets immediately",
+      "C": "Stop heparin and start a non-heparin anticoagulant",
+      "D": "Continue heparin and add warfarin"
+    }
+  },
+  {
+    "id": "q9",
+    "text": "Which laboratory pattern best fits iron-deficiency anemia rather than anemia of chronic inflammation?",
+    "options": {
+      "A": "Low serum iron, high ferritin, low TIBC",
+      "B": "Low serum iron, low ferritin, high TIBC",
+      "C": "High serum iron, high ferritin, low TIBC",
+      "D": "Normal serum iron, high ferritin, normal TIBC"
+    }
+  },
+  {
+    "id": "q10",
+    "text": "A patient with chronic alcohol use disorder presents with ophthalmoplegia, ataxia, and confusion. Which vitamin deficiency is responsible for this triad?",
+    "options": {
+      "A": "Thiamine (vitamin B1)",
+      "B": "Riboflavin (vitamin B2)",
+      "C": "Pyridoxine (vitamin B6)",
+      "D": "Cobalamin (vitamin B12)"
+    }
+  },
+  {
+    "id": "q11",
+    "text": "Which clinical triad classically characterizes pellagra caused by niacin (vitamin B3) deficiency?",
+    "options": {
+      "A": "Anemia, glossitis, and peripheral neuropathy",
+      "B": "Dermatitis, diarrhea, and dementia",
+      "C": "Night blindness, xerophthalmia, and Bitot spots",
+      "D": "Gingival bleeding, petechiae, and corkscrew hairs"
+    }
+  },
+  {
+    "id": "q12",
+    "text": "When starting nutritional repletion in a severely malnourished patient, which electrolyte abnormality is a hallmark of refeeding syndrome?",
+    "options": {
+      "A": "Hyperkalemia",
+      "B": "Hypophosphatemia",
+      "C": "Hypercalcemia",
+      "D": "Hypermagnesemia"
+    }
+  },
+  {
+    "id": "q13",
+    "text": "Which opportunistic infection is most likely in a person living with HIV whose CD4 T-cell count is below 100 cells/uL and who presents with headache, fever, and meningismus?",
+    "options": {
+      "A": "Cryptococcal meningitis",
+      "B": "Herpes zoster ophthalmicus",
+      "C": "Oral hairy leukoplakia",
+      "D": "Candida esophagitis"
+    }
+  },
+  {
+    "id": "q14",
+    "text": "What is the cornerstone of initial HIV diagnostic screening in adults and adolescents?",
+    "options": {
+      "A": "Western blot assay",
+      "B": "Fourth-generation HIV-1/2 Ag/Ab combination assay",
+      "C": "Qualitative HIV-1 DNA PCR",
+      "D": "CD4/CD8 T-cell ratio"
+    }
+  },
+  {
+    "id": "q15",
+    "text": "Which antimicrobial regimen is standard first-line prophylaxis against Pneumocystis pneumonia (PCP) in patients with HIV?",
+    "options": {
+      "A": "Azithromycin",
+      "B": "Trimethoprim-sulfamethoxazole",
+      "C": "Fluconazole",
+      "D": "Acyclovir"
+    }
+  },
+  {
+    "id": "q16",
+    "text": "Which first-line antitubercular drug is classically associated with optic neuritis causing decreased visual acuity and red-green color loss?",
+    "options": {
+      "A": "Isoniazid",
+      "B": "Rifampin",
+      "C": "Pyrazinamide",
+      "D": "Ethambutol"
+    }
+  },
+  {
+    "id": "q17",
+    "text": "Which test is preferred over the tuberculin skin test (TST) in a BCG-vaccinated adult when evaluating latent tuberculosis infection?",
+    "options": {
+      "A": "Sputum acid-fast bacilli smear",
+      "B": "Interferon-gamma release assay (IGRA)",
+      "C": "Serum adenosine deaminase",
+      "D": "Chest computed tomography"
+    }
+  },
+  {
+    "id": "q18",
+    "text": "In a patient with pleural effusion suspected to be tuberculous pleuritis, which pleural fluid profile is most typical?",
+    "options": {
+      "A": "Transudate with neutrophil predominance",
+      "B": "Lymphocyte-predominant exudate with elevated adenosine deaminase",
+      "C": "Chylous effusion with low protein",
+      "D": "Eosinophilic transudate with low LDH"
+    }
+  },
+  {
+    "id": "q19",
+    "text": "A patient with acute kidney injury has a fractional excretion of sodium (FeNa) less than 1% and a BUN-to-creatinine ratio above 20:1. Which category of AKI is most likely?",
+    "options": {
+      "A": "Prerenal acute kidney injury",
+      "B": "Acute tubular necrosis",
+      "C": "Acute interstitial nephritis",
+      "D": "Postrenal obstructive uropathy"
+    }
+  },
+  {
+    "id": "q20",
+    "text": "Which triad classically defines nephritic syndrome?",
+    "options": {
+      "A": "Heavy proteinuria (>3.5 g/day), hypoalbuminemia, and edema",
+      "B": "Hematuria, hypertension, and oliguria",
+      "C": "Polyuria, polydipsia, and hypernatremia",
+      "D": "Flank pain, dysuria, and pyuria"
+    }
+  },
+  {
+    "id": "q21",
+    "text": "In a patient with chronic kidney disease, which metabolic bone abnormality is typically present?",
+    "options": {
+      "A": "Primary hyperparathyroidism",
+      "B": "Secondary hyperparathyroidism",
+      "C": "Hypoparathyroidism",
+      "D": "Osteopetrosis"
+    }
+  },
+  {
+    "id": "q22",
+    "text": "Which pathogen is the most common cause of uncomplicated community-acquired urinary tract infection (cystitis) in women?",
+    "options": {
+      "A": "Proteus mirabilis",
+      "B": "Escherichia coli",
+      "C": "Pseudomonas aeruginosa",
+      "D": "Enterococcus faecalis"
+    }
+  },
+  {
+    "id": "q23",
+    "text": "A 24-year-old presents with high fever, severe retro-orbital pain, myalgias, and thrombocytopenia with rising hematocrit during an outbreak. Which diagnosis should be suspected first?",
+    "options": {
+      "A": "Enteric fever",
+      "B": "Dengue fever",
+      "C": "Leptospirosis",
+      "D": "Vivax malaria"
+    }
+  },
+  {
+    "id": "q24",
+    "text": "Which empirical antibiotic combination is appropriate initially for suspected acute community-acquired bacterial meningitis in an immunocompetent adult?",
+    "options": {
+      "A": "Amoxicillin plus gentamicin",
+      "B": "Ceftriaxone plus vancomycin",
+      "C": "Ciprofloxacin plus metronidazole",
+      "D": "Azithromycin plus doxycycline"
+    }
+  },
+  {
+    "id": "q25",
+    "text": "According to Sepsis-3 clinical criteria, which finding identifies patients with septic shock among those who already have sepsis?",
+    "options": {
+      "A": "White blood cell count > 12,000/uL with fever > 38.5 C",
+      "B": "Vasopressor requirement to maintain MAP >= 65 mmHg and serum lactate > 2 mmol/L despite adequate volume resuscitation",
+      "C": "Positive blood cultures from two separate venipuncture sites",
+      "D": "Heart rate > 110/min and respiratory rate > 24/min"
+    }
+  }
+];
+
+    let timeLeft = EXAM_MINUTES * 60;
+    let timerInterval = null;
+    let securityInterval = null;
+    let isExamActive = false;
+    let isSubmitting = false;
+    let studentData = { name: "", roll: "" };
+    let violationCount = 0;
+    let initialWidth = window.innerWidth;
+    let initialHeight = window.innerHeight;
+    let initialScreenW = window.screen.width;
+    let initialScreenH = window.screen.height;
+
+    // QR ટોકન ચકાસણી
+    function verifyQRToken() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const token = urlParams.get('token');
+
+      if (token === SECRET_QR_TOKEN) {
+        document.getElementById("auth-box").style.display = "block";
+        document.getElementById("error-box").style.display = "none";
+      } else {
+        document.getElementById("auth-box").style.display = "none";
+        document.getElementById("error-box").style.display = "block";
+      }
+    }
+
+    // પ્રશ્નો શફલિંગ
+    function shuffle(arr) {
+      let copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // પ્રશ્નો અને ઈમેજ રેન્ડરિંગ
+    function renderQuiz() {
+      const container = document.getElementById("questions-container");
+      container.innerHTML = shuffle(rawQuestions).map((q, idx) => `
+        <div class="question-card">
+          <div class="question-title">${idx + 1}. ${q.text}</div>
+          ${q.image ? `
+            <div class="question-image-wrap">
+              <img src="${q.image}" alt="Clinical Image Q${idx + 1}" class="question-image"
+                   loading="lazy" draggable="false" oncontextmenu="return false;"
+                   onclick="openImageZoom(this.src)"
+                   onerror="this.parentElement.innerHTML='<small style=color:#dc2626>ઈમેજ લોડ થઈ શકી નથી</small>'">
+              <span class="img-hint">🔍 મોટી કરીને જોવા માટે ઈમેજ પર ક્લિક કરો</span>
+            </div>
+          ` : ''}
+          <div class="options">
+            ${Object.entries(q.options).map(([k, val]) => `
+              <label>
+                <input type="radio" name="${q.id}" value="${k}">
+                <strong>${k}.</strong>&nbsp;${val}
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      updateAnsweredCount();
+    }
+
+    function openImageZoom(src) {
+      document.getElementById("zoomed-img").src = src;
+      document.getElementById("image-zoom-modal").style.display = "flex";
+    }
+    function closeImageZoom() {
+      document.getElementById("image-zoom-modal").style.display = "none";
+      document.getElementById("zoomed-img").src = "";
+    }
+
+    function updateAnsweredCount() {
+      const formData = new FormData(document.getElementById("quiz-form"));
+      const count = Array.from(formData.keys()).length;
+      document.getElementById("answered-count").innerText = `${count} / ${rawQuestions.length}`;
+    }
+
+    // ડાયનેમિક વોટરમાર્ક અપડેટ
+    function updateWatermark() {
+      const grid = document.getElementById("watermark-grid");
+      const now = new Date().toLocaleTimeString('en-IN');
+      const label = `${studentData.name}<br>Roll: ${studentData.roll} | ${now}`;
+      grid.innerHTML = Array(12).fill(`<div class="watermark-item">${label}</div>`).join('');
+    }
+
+    // પરીક્ષા શરૂ
+    function startExam() {
+      const name = document.getElementById("stud-name").value.trim();
+      const roll = document.getElementById("stud-roll").value.trim();
+      if (!name || !roll) {
+        alert("કૃપા કરીને નામ અને રોલ નંબર બંને લખો!");
+        return;
+      }
+
+      // શરૂઆતમાં જ સ્ક્રીન મિરરિંગ / એક્સટેન્ડેડ ડિસ્પ્લે ચેક
+      if (window.screen.isExtended) {
+        alert("🚫 બીજી સ્ક્રીન અથવા સ્ક્રીન મિરરિંગ ચાલુ છે! કૃપા કરીને તેને બંધ કરીને પરીક્ષા શરૂ કરો.");
+        return;
+      }
+
+      studentData = { name, roll };
+      document.getElementById("display-student").innerText = `${name} | રોલ નં: ${roll}`;
+
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+
+      renderQuiz();
+      document.getElementById("start-overlay").style.display = "none";
+      document.getElementById("exam-box").style.display = "block";
+      document.getElementById("watermark-layer").style.display = "block";
+      updateWatermark();
+
+      // ફુલસ્ક્રીન સેટલ થયા પછી શરૂઆતનું માપ નોંધવું (ખોટું રિસાઇઝ એલર્ટ ટાળવા)
+      setTimeout(() => {
+        initialWidth = window.innerWidth;
+        initialHeight = window.innerHeight;
+        initialScreenW = window.screen.width;
+        initialScreenH = window.screen.height;
+        isExamActive = true;
+      }, 900);
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        let m = Math.floor(timeLeft / 60);
+        let s = timeLeft % 60;
+        document.getElementById("timer-display").innerText = `સમય: ${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        if (timeLeft <= 0 && !isSubmitting) {
+          // ૨૫૦+ વિદ્યાર્થીઓ એકસાથે સબમિટ ન કરે તે માટે 0-10 સેકન્ડનો રેન્ડમ ડિલે (Jitter)
+          isExamActive = false;
+          clearInterval(timerInterval);
+          const jitterMs = Math.floor(Math.random() * 10000);
+          showSubmittingScreen("સમય પૂર્ણ થયો છે. સર્વર લોડ સંતુલિત કરીને પેપર જમા થઈ રહ્યું છે...");
+          setTimeout(() => submitExam("સમય પૂર્ણ થયો"), jitterMs);
+        }
+      }, 1000);
+
+      // દર ૨ સેકન્ડે સ્ક્રીન મિરરિંગ અને વોટરમાર્ક ચેક
+      securityInterval = setInterval(() => {
+        if (!isExamActive) return;
+        updateWatermark();
+
+        if (window.screen.isExtended) {
+          handleViolation("સ્ક્રીન મિરરિંગ અથવા એક્સટર્નલ ડિસ્પ્લે ડિટેક્ટ થયું");
+          return;
+        }
+        if (window.screen.width !== initialScreenW || window.screen.height !== initialScreenH) {
+          handleViolation("સ્ક્રીન રિઝોલ્યુશન બદલાયું (મિરરિંગ/કાસ્ટિંગ શંકાસ્પદ)");
+        }
+      }, 2000);
+    }
+
+    // ઓટો સેવ (દરેક વિદ્યાર્થીના રોલ નંબર પ્રમાણે અલગ કી)
+    function getCacheKey() {
+      return `med_exam_cache_${studentData.roll || 'default'}`;
+    }
+
+    function saveAnswers() {
+      const formData = new FormData(document.getElementById("quiz-form"));
+      localStorage.setItem(getCacheKey(), JSON.stringify(Object.fromEntries(formData.entries())));
+      updateAnsweredCount();
+    }
+    document.getElementById("quiz-form").addEventListener("change", saveAnswers);
+
+    function restoreAnswers() {
+      const cache = localStorage.getItem(getCacheKey());
+      if (!cache) return;
+      const parsed = JSON.parse(cache);
+      for (let [qId, val] of Object.entries(parsed)) {
+        const rad = document.querySelector(`input[name="${qId}"][value="${val}"]`);
+        if (rad) rad.checked = true;
+      }
+      updateAnsweredCount();
+    }
+
+    // પ્રોક્ટરિંગ
+    function handleViolation(reason) {
+      if (!isExamActive || isSubmitting) return;
+      violationCount++;
+      saveAnswers();
+
+      if (violationCount > MAX_VIOLATIONS) {
+        alert("મહત્તમ ચેતવણી મર્યાદા પૂરી થઈ. તમારું પેપર જમા થઈ રહ્યું છે.");
+        submitExam(`બહાર નીકળ્યા/લિમિટ પૂરી: ${reason}`);
+        return;
+      }
+
+      isExamActive = false;
+      document.getElementById("lockout-reason").innerText = `${reason} (ચેતવણી: ${violationCount}/${MAX_VIOLATIONS})`;
+      document.getElementById("supervisor-pin").value = "";
+      document.getElementById("lockout-modal").style.display = "flex";
+    }
+
+    function unlockExam() {
+      if (document.getElementById("supervisor-pin").value === SUPERVISOR_PIN) {
+        if (window.screen.isExtended) {
+          alert("પહેલા સ્ક્રીન મિરરિંગ / એક્સટર્નલ ડિસ્પ્લે બંધ કરો!");
+          return;
+        }
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+        document.getElementById("lockout-modal").style.display = "none";
+        setTimeout(() => {
+          initialWidth = window.innerWidth;
+          initialHeight = window.innerHeight;
+          initialScreenW = window.screen.width;
+          initialScreenH = window.screen.height;
+          isExamActive = true;
+          restoreAnswers();
+        }, 600);
+      } else {
+        alert("ખોટો સુપરવાઇઝર પિન!");
+      }
+    }
+
+    // સિક્યોરિટી ઇવેન્ટ્સ
+    document.addEventListener("visibilitychange", () => {
+      if (isExamActive && document.hidden) handleViolation("ટેબ સ્વિચ અથવા એપ મિનિમાઇઝ કરી");
+    });
+    window.addEventListener("blur", () => {
+      if (isExamActive) handleViolation("વિન્ડો અનફોકસ થઈ (કોલ/નોટિફિકેશન/સ્ક્રીનશોટ ટૂલ)");
+    });
+    document.addEventListener("fullscreenchange", () => {
+      if (isExamActive && !document.fullscreenElement) {
+        handleViolation("ફુલ-સ્ક્રીન મોડમાંથી બહાર નીકળ્યા");
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (!isExamActive) return;
+      if (Math.abs(window.innerWidth - initialWidth) > initialWidth * 0.25 ||
+          Math.abs(window.innerHeight - initialHeight) > initialHeight * 0.25) {
+        handleViolation("સ્પ્લિટ-સ્ક્રીન અથવા AI ફ્લોટિંગ વિન્ડો ખોલી");
+      }
+    });
+
+    document.addEventListener("copy", (e) => { e.preventDefault(); if (isExamActive) handleViolation("પ્રશ્ન કૉપી કર્યો"); });
+    document.addEventListener("paste", (e) => e.preventDefault());
+    document.addEventListener("keydown", (e) => {
+      // PrintScreen, Ctrl+P, Ctrl+S, Ctrl+U, F12, DevTools, Mac/Windows Screenshot shortcuts
+      const key = e.key.toLowerCase();
+      if (e.key === "PrintScreen" || e.keyCode === 44) {
+        if (navigator.clipboard) navigator.clipboard.writeText("").catch(() => {});
+        handleViolation("સ્ક્રીનશોટ લેવાનો પ્રયાસ કર્યો");
+      }
+      if ((e.ctrlKey || e.metaKey) && ['p', 's', 'u'].includes(key)) {
+        e.preventDefault();
+        handleViolation("પ્રિન્ટ/સેવ/સોર્સ શોર્ટકટ દબાવ્યો");
+      }
+      if (e.key === "F12" || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 's', '3', '4', '5'].includes(key))) {
+        e.preventDefault();
+        handleViolation("સ્ક્રીનશોટ અથવા ડેવલપર ટૂલ શોર્ટકટ");
+      }
+    });
+
+    function confirmManualSubmit() {
+      const formData = new FormData(document.getElementById("quiz-form"));
+      const count = Array.from(formData.keys()).length;
+      if (confirm(`તમે ${rawQuestions.length} માંથી ${count} પ્રશ્નોના જવાબ આપ્યા છે.\nશું તમે ખરેખર પેપર સબમિટ કરવા માંગો છો?`)) {
+        submitExam("વિદ્યાર્થી દ્વારા જાતે સબમિટ");
+      }
+    }
+
+    function showSubmittingScreen(msg) {
+      document.body.innerHTML = `
+        <div style="text-align:center; padding:50px; font-family:system-ui;">
+          <h2 style="color:#2563eb;">પેપર જમા થઈ રહ્યું છે...</h2>
+          <p id="submit-status-text" style="color:#64748b;">${msg || 'કૃપા કરીને રાહ જુઓ... પેજ બંધ કરશો નહીં.'}</p>
+        </div>
+      `;
+    }
+
+    // ૨૫૦+ વિદ્યાર્થીઓ માટે Retry + Exponential Backoff સાથે અચૂક સબમિશન
+    async function submitExam(reason) {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      isExamActive = false;
+      clearInterval(timerInterval);
+      clearInterval(securityInterval);
+
+      const quizForm = document.getElementById("quiz-form");
+      let answersObj = {};
+      if (quizForm) {
+        answersObj = Object.fromEntries(new FormData(quizForm).entries());
+      } else {
+        const cached = localStorage.getItem(getCacheKey());
+        if (cached) answersObj = JSON.parse(cached);
+      }
+
+      const payload = {
+        name: studentData.name,
+        rollNo: studentData.roll,
+        status: reason,
+        violations: violationCount,
+        submittedAt: new Date().toISOString(),
+        answers: JSON.stringify(answersObj)
+      };
+
+      showSubmittingScreen("Google Sheet માં જવાબો મોકલાઈ રહ્યા છે...");
+
+      const maxRetries = 4;
+      for (let attempt = 1; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+
+          if (response.ok) {
+            displaySuccess(reason);
+            return;
+          }
+        } catch (err) {
+          console.warn(`Attempt ${attempt} failed:`, err);
+        }
+
+        if (attempt < maxRetries) {
+          const waitSec = attempt * 2 + Math.floor(Math.random() * 3);
+          const statusEl = document.getElementById("submit-status-text");
+          if (statusEl) statusEl.innerText = `સર્વર વ્યસ્ત છે... ${waitSec} સેકન્ડમાં ફરી પ્રયાસ (${attempt}/${maxRetries})`;
+          await new Promise(r => setTimeout(r, waitSec * 1000));
+        }
+      }
+
+      // જો ૪ પ્રયાસ પછી પણ નેટવર્ક એરર આવે, તો મેન્યુઅલ Retry અને બેકઅપ ડાઉનલોડ આપવો
+      isSubmitting = false;
+      window._pendingPayload = payload;
+      document.body.innerHTML = `
+        <div style="text-align:center; padding:40px 20px; font-family:system-ui; max-width:500px; margin:auto;">
+          <h2 style="color:#dc2626;">⚠️ નેટવર્ક / સર્વર વ્યસ્ત છે</h2>
+          <p style="color:#475569;">તમારા જવાબો ફોનમાં સુરક્ષિત છે, પણ સર્વર સુધી પહોંચવામાં તકલીફ પડી છે.</p>
+          <button class="btn" style="margin-bottom:12px;" onclick="retrySubmit()">🔄 ફરીથી સબમિટ કરો (Retry)</button>
+          <button class="btn" style="background:#0f172a;" onclick="downloadBackup()">⬇️ બેકઅપ ફાઇલ ડાઉનલોડ કરો</button>
+        </div>
+      `;
+    }
+
+    async function retrySubmit() {
+      if (!window._pendingPayload) return;
+      const p = window._pendingPayload;
+      showSubmittingScreen("ફરીથી પ્રયાસ થઈ રહ્યો છે...");
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(p)
+        });
+        if (res.ok) {
+          displaySuccess(p.status);
+          return;
+        }
+      } catch (e) {}
+      alert("હજુ પણ નેટવર્ક સમસ્યા છે. કૃપા કરીને બેકઅપ ફાઇલ ડાઉનલોડ કરીને સુપરવાઇઝરને બતાવો.");
+    }
+
+    function downloadBackup() {
+      const p = window._pendingPayload;
+      const blob = new Blob([JSON.stringify(p, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Exam_Backup_Roll_${p.rollNo}.json`;
+      a.click();
+    }
+
+    function displaySuccess(reason) {
+      localStorage.removeItem(getCacheKey());
+      document.body.innerHTML = `
+        <div style="text-align:center; padding:50px 20px; font-family:system-ui;">
+          <h1 style="color:#16a34a; font-size: 2rem; margin-bottom: 10px;">✅ પરીક્ષા સફળતાપૂર્વક પૂર્ણ થઈ ગઈ છે!</h1>
+          <p style="font-size:1.15rem; color:#1e293b;"><strong>વિદ્યાર્થી:</strong> ${studentData.name} | <strong>રોલ નંબર:</strong> ${studentData.roll}</p>
+          <p style="color:#64748b;"><strong>સ્ટેટસ:</strong> ${reason}</p>
+          <div style="margin-top:25px; padding:15px 25px; background:#dcfce7; color:#15803d; border-radius:8px; display:inline-block; font-weight:500;">
+            તમારા જવાબો Google Sheet માં સફળતાપૂર્વક નોંધાઈ ગયા છે. હવે તમે આ પેજ બંધ કરી શકો છો.
+          </div>
+        </div>
+      `;
+    }
+
+    window.onload = verifyQRToken;
+  </script>
+</body>
+</html>
